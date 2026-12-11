@@ -1,6 +1,6 @@
 # GateCall Privacy Policy
 
-Last updated: 2026-11-07
+Last updated: 2026-12-11
 
 ## Developer and contact
 
@@ -10,7 +10,7 @@ Published policy: https://levi-l-damian.github.io/gatecall-privacy/PRIVACY_POLIC
 
 ## Scope
 
-This policy describes GateCall Phoenix V1.3 call and SMS/MMS protection. Messaging is optional and requires you to choose GateCall as your default SMS app. GateCall has no accounts, advertisements, purchases, subscriptions or external unwanted-call reporting. No registration is required. GateCall does not provide native RCS messaging or import RCS chats.
+This policy describes GateCall 1.5 call and SMS/MMS protection, messaging and optional conversation archives. Messaging is optional and requires you to choose GateCall as your default SMS app. GateCall has no accounts, advertisements, purchases, subscriptions or external unwanted-call reporting. No registration is required. GateCall does not provide native RCS messaging or import RCS chats.
 
 ## Information accessed and its purpose
 
@@ -26,7 +26,7 @@ GateCall stores your explicit blocked numbers, recorded blocked-call events (num
 
 GateCall opens directly to Home. New installations start with protection off; updates preserve your saved choice. The Home switch controls call filtering and automatic SMS/MMS filtering. Turning protection off allows ordinary communications to continue without deleting history or changing your saved blocked numbers or trust decisions. Messages received while protection is off are not later placed in Blocked merely because processing finishes after protection is turned on.
 
-This V1.3 build does not post blocked-call notifications. Blocked-call records remain available inside GateCall. Essential message notifications remain available with your Android authorization; denying notifications does not disable available call protection or delete message history. Android notification settings remain under your control.
+GateCall does not post blocked-call notifications. Blocked-call records remain available inside GateCall. Essential message notifications remain available with your Android authorization; denying notifications does not disable available call protection or delete message history. Android notification settings remain under your control.
 
 ## Local suspected-scam labels
 
@@ -34,7 +34,7 @@ Mark as Scam records your own local suspicion. Caller ID can be spoofed; a label
 
 ## Local processing and sharing
 
-GateCall processes its call-protection data locally. The app does not transmit contacts, caller IDs, call history, blocked numbers or scam labels to the developer or external services. It contains no advertising or analytics SDKs and does not sell personal data. The production app does not request Internet access.
+GateCall processes its call-protection data locally and does not automatically send contacts, caller IDs, call history, blocked numbers or scam labels to the developer or external services. It contains no advertising or analytics SDKs and does not sell personal data. The production Android app does not request Internet access. Carrier messaging, user-selected export destinations, attachment sharing and browser website requests are separate activities described below; they can transmit the information you choose to send or access.
 
 If you choose to email support, the email service processes your message and the developer receives the information you include. Support correspondence is used to address your request, is not linked to an in-app account, and may be kept while needed to resolve the matter or meet applicable obligations. You may request its deletion by email, subject to those obligations. Visiting the published policy uses your browser and GitHub Pages; those services handle web requests under their own privacy terms. Reading the policy inside GateCall works offline and makes no web request.
 
@@ -54,7 +54,29 @@ Contacts permission is used only for the local functions described above. You ma
 
 GateCall can display Android's battery-optimization status and open ordinary Android battery settings at your request. It does not request a direct battery-optimization exemption. Battery status alone does not establish whether a call was screened successfully.
 
+## Optional conversation archives
+
+Conversation export is optional and starts only after you confirm it. Export conversation copies one complete stored SMS/MMS conversation; Export all conversations copies all stored conversations, independently of the current search or conversation filter. The ZIP contains readable transcripts, structured metadata, an included browser viewer and available original attachments without changing their bytes. It preserves available message text, conversation identities, telephone numbers, timestamps, directions, subjects and stored message status. Missing or unavailable attachments are identified; export cannot recover content that is unavailable to GateCall. RCS chats are not supported. Export does not change messages, Contacts, classifications or blocking decisions.
+
+When Contacts read access is already available, an export may include current contact names using the same naming rules as Messages; otherwise stored names and numbers are retained. Export does not request Contacts permission or copy the entire address book. Each conversation includes a protection snapshot with its capture time and source: Blocked when an explicit block is recorded; otherwise Trusted when an approved number or an authorized Contacts lookup confirms trust; otherwise Unknown when neither state is established or verification is unavailable. Inbox classification alone does not establish trust. These snapshots describe information available during export and do not update when later protection decisions change.
+
+ZIP generation occurs locally. You choose the destination through Android's document picker. A cloud-storage provider you select may upload the archive under that provider's terms and settings; GateCall does not operate an export server or automatically synchronize archives. No broad storage permission is required for this destination selection. Export requires the default SMS role and READ_SMS permission; losing authorized messaging access stops the export.
+
+Archives are unencrypted and may contain sensitive messages, names, numbers, protection decisions and media. Individual-conversation filenames may reveal a conversation name or telephone number before the ZIP is opened; filenames also include the local export timestamp and timezone. Anyone with access to the files can read their contents. Choose a secure destination and control who can access or receive your copies.
+
+On macOS or Windows, extract the ZIP and open its included index.html. Archived messages and locally preserved attachments can be read without Internet access or an installed GateCall application. The browser viewer is read-only and does not change GateCall data. External applications may modify extracted documents; use Save As or Save a Copy to preserve the original archive files. Archives cannot be restored into GateCall and do not provide scheduled backups, synchronization or automatic restoration.
+
+## Optional website access from archives
+
+Opening a website link, or explicitly selecting Load website preview, contacts external services from your browser. A requested preview may also contact image hosts named by the website. Those services receive the requested URL and ordinary network information, including your IP address. A URL itself may contain identifying information. These actions do not automatically upload the archive or other conversation text. Browser and website privacy practices apply, and HTTP links may use an unencrypted connection. Preview retrieval can fail because of browser restrictions or website availability.
+
+Website previews are optional: they are not fetched during export or automatically while browsing the archive, and they are not stored in the ZIP. Declining or being unable to load a preview does not prevent offline access to archived messages and attachments.
+
 ## Retention and deletion
+
+Exported ZIPs and extracted files are separate from GateCall's app-private records. You control their storage, retention, sharing and deletion, including any copies held by a cloud provider or shared with others. Clearing GateCall's app storage, deleting a conversation or uninstalling GateCall does not delete those exported copies. GateCall cannot recall shared copies or remove them from their destinations.
+
+Temporary export metadata is kept in app-private cache. GateCall attempts to remove it after export and retries abandoned metadata cleanup before a later export. Interrupted exports or unsuccessful cleanup may leave temporary metadata until a later cleanup attempt. Cancellation or failure also attempts to remove incomplete output from the selected destination; if removal fails or the process is interrupted, an incomplete file may remain and require removal using your file manager. A cancelled or failed export is not a confirmed complete archive.
 
 Blocked-call history retains up to the latest 500 recorded events. Older events are removed as new records exceed that limit. You can clear this history in Blocked; doing so does not remove explicit blocks or scam labels.
 
@@ -64,7 +86,7 @@ Uninstalling GateCall or clearing its Android app storage removes the app's loca
 
 ## Backup and device transfer
 
-GateCall V1.3 is configured to exclude its private data, including private messages and attachments, from Android cloud backups and Android device-to-device transfer using backup exclusions for supported Android versions. This configuration does not delete records already stored in the installed app. Ordinary compatible app updates preserve local data.
+GateCall is configured to exclude its private data, including private messages and attachments, from Android cloud backups and Android device-to-device transfer using backup exclusions for supported Android versions. This configuration does not delete records already stored in the installed app. Ordinary compatible app updates preserve local data. These exclusions do not apply to archives you export outside the app's private storage.
 
 Automatic restoration of GateCall records after uninstalling, resetting or moving to another device is not provided. These settings do not retroactively erase backups created by earlier versions. Older backups are managed through the device or backup provider. Manufacturer-specific transfer tools may behave differently; GateCall cannot guarantee the behavior of tools that do not honor Android's exclusions. Android Contacts and their separate account backup settings are outside GateCall's control.
 
